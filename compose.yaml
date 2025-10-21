@@ -1,0 +1,22 @@
+services:
+  auth:
+    build:
+      context: .
+    restart: unless-stopped
+    networks:
+      - dev-o10r-network
+    command: ['npm', 'run', 'dev']
+    volumes:
+      - ./:/app/
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.auth.rule=Host(`auth.o10r.io`) && !(PathPrefix(`/self-service`) || PathPrefix(`/sessions/whoami`) || PathPrefix(`/health`) || PathPrefix(`/identities`))
+      - traefik.http.routers.auth.tls=true
+      - traefik.http.routers.auth.entrypoints=https
+    environment:
+      - NEXT_PUBLIC_ORY_SDK_URL=https://auth.o10r.io
+
+networks:
+  dev-o10r-network:
+    name: dev-o10r-network
+    external: true
