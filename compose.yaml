@@ -10,7 +10,7 @@ services:
       - ./:/app/
     labels:
       - traefik.enable=true
-      - traefik.http.routers.auth.rule=Host(`auth.o10r.io`) && !(PathPrefix(`/self-service`) || PathPrefix(`/sessions/whoami`) || PathPrefix(`/health`) || PathPrefix(`/identities`))
+      - traefik.http.routers.auth.rule=Host(`auth.o10r.io`) && !(PathPrefix(`/self-service`) || PathPrefix(`/sessions/whoami`))
       - traefik.http.routers.auth.tls=true
       - traefik.http.routers.auth.entrypoints=https
     environment:

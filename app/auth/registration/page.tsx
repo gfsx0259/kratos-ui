@@ -3,27 +3,10 @@ import { Registration } from "@ory/elements-react/theme"
 import { useKratosFlow } from '@/app/hooks/useKratosFlow';
 import "@ory/elements-react/theme/styles.css"
 import config from "@/ory.config"
-import {useEffect} from "react";
 
 export default function RegistrationPage() {
-    const { flow, loading, error } = useKratosFlow('registration');
+    const { flow, loading } = useKratosFlow('registration');
 
-    useEffect(() => {
-        if (error?.message.includes('A valid session was detected and thus registration is not possible.')) {
-            window.location.href = 'https://welcome.o10r.io';
-            return;
-        }
-        if (error?.message.includes('401') || error?.message.includes('Not authenticated')) {
-            window.location.href = '/auth/login';
-            return;
-        }
-    }, [error]);
-
-    if (error) {
-        return (<main className="p-4 pb-8 flex items-center justify-center flex-col min-h-screen">
-            <div className="p-4 text-red-500">Error: {error.message}</div>
-        </main>)
-    }
     if (loading || !flow) {
         return <div>Loading...</div>;
     }

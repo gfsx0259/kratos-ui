@@ -5,13 +5,8 @@ import "@ory/elements-react/theme/styles.css"
 import config from "@/ory.config"
 
 export default function SettingsPage() {
-    const { flow, loading, error } = useKratosFlow('settings');
+    const { flow, loading } = useKratosFlow('settings');
 
-    if (error) {
-        return (<main className="p-4 pb-8 flex items-center justify-center flex-col min-h-screen">
-            <div className="p-4 text-red-500">Error: {error.message}</div>
-        </main>)
-    }
     if (loading || !flow) {
         return <div>Loading...</div>;
     }
